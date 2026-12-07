@@ -40,7 +40,7 @@ def get_SB():                                                                   
        #część kodu utworzonego przy użyciu AI"
     rows = []                                                                                     #Inicjalizuje listę, do której będą zapisywane przetworzone obserwacje czasowe.
     for _, row in df.iterrows():
-        values = fetch_data_bdl(row["id"], range(2020, 2026))                                     #Pobieranie wartości zmiennych z lat 2020-2026
+        values = fetch_data_bdl(row["id"], range(2020, 2027))                                     #Pobieranie wartości zmiennych z lat 2020-2027
         for v in values:
             rows.append({"rok": int(v["year"]), "miesiąc": row["n1"], "wartość": v["val"]})       #rozbija dane na pojedyncze obserwacje zawierające odpowiednio rok, miesiąc i wartość stopy bezrobocia
 
@@ -63,7 +63,7 @@ def get_bezrobotni():                                                           
         #część kodu utworzonego przy użyciu AI"                                                    #Ta częśc kodu służy do tego samego co w przypadku funkcji get_SB
     rows = []                                                                                      #w celu zrozumienia tej części kodu proszę spojrzeć na komentarze użyte do opisania funkcji get_SB
     for _, row in df.iterrows():
-        values = fetch_data_bdl(row["id"], range(2020, 2026))
+        values = fetch_data_bdl(row["id"], range(2020, 2027))
         for v in values:
             rows.append({"rok": int(v["year"]), "miesiąc": row["n1"], "wartość": v["val"]})
 
@@ -82,7 +82,7 @@ def get_WMP():                                                                  
     params = {"subject-id": "P4294", "page-size": 50, "lang": "pl"}                            #subject-id ogranicza wyniki do obszaru tematycznego nowoutworzonych wolnych miejsc pracy, page-size określa maksymalną liczbę rekordów, lang ustawia język metadanych na polski.
     df = pd.DataFrame(requests.get(url, headers=HEADERS, params=params).json()["results"])     #Wysyła zapytanie HTTP do API GUS i zapisuje zmienne w formacie Data Frame
     var = df[df["n1"] == "wolne miejsca pracy"].iloc[0]                                        #Filtruje pobrane dane, pozostawiając jedynie kategorie „wolne miejsca pracy”
-    values = fetch_data_bdl(var["id"], range(2010, 2026))                                      #Pobieranie wartości zmiennych z lat 2010-2026
+    values = fetch_data_bdl(var["id"], range(2010, 2027))                                      #Pobieranie wartości zmiennych z lat 2010-2027
 
     df_final = pd.DataFrame(values)
     df_final["rok"] = df_final["year"].astype(int)                                             #Tworzy nową kolumnę „rok” poprzez konwersję pola tekstowego year na typ liczbowy
@@ -100,7 +100,7 @@ def get_wsk_zatrudnienia():                                                     
                #część kodu utworzonego przy użyciu AI"
     rows = []
     for kwartal, var_id in quarters.items():
-        values = fetch_data_bdl(var_id, range(2020, 2026))                                      #Pobieranie wartości zmiennych z lat 2020-2026
+        values = fetch_data_bdl(var_id, range(2020, 2027))                                      #Pobieranie wartości zmiennych z lat 2020-2027
         for v in values:
             rows.append({"rok": int(v["year"]), "kwartał": kwartal, "wartość": v["val"]})
 
